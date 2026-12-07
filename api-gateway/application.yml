@@ -20,7 +20,7 @@ eureka:
             locator:
               enabled: false
           routes:
-            - id: auth-service
+            - id: AUTH-SERVICE
               uri: lb://auth-service
               predicates:
                 - Path=/api/auth/**
