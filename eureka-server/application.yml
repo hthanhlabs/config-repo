@@ -1,22 +1,30 @@
 server:
   port: 8761
+  shutdown: graceful
 
 eureka:
   instance:
     hostname: eureka-server
-    prefer-ip-address: false
   client:
     register-with-eureka: false
     fetch-registry: false
-    service-url:
-      defaultZone: http://eureka-server:8761/eureka/
+  server:
+    enable-self-preservation: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
 
 logging:
   level:
     root: INFO
-    com.netflix.eureka: INFO
-    com.netflix.discovery: INFO
-    org.springframework.cloud.netflix.eureka: INFO
-
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
