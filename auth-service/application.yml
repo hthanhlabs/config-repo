@@ -41,17 +41,24 @@ logging:
   level:
     root: INFO
 
-# spring:
-#   datasource:
-#     url: jdbc:postgresql://${AUTH_DB_HOST:microservice-postgres}:${AUTH_DB_PORT:5432}/auth_db
-#     username: auth_user
-#     password: ${AUTH_DB_PASSWORD}
-#     hikari:
-#       maximum-pool-size: 10
-#       connection-timeout: 5000
-#   jpa:
-#     open-in-view: false
-#     hibernate:
-#       ddl-auto: validate
-#   flyway:
-#     enabled: true
+spring:
+  datasource:
+    url: jdbc:postgresql://${AUTH_DB_HOST:microservice-postgres}:${AUTH_DB_PORT:5432}/auth_db
+    username: auth_user
+    password: ${AUTH_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-ttl-seconds: 900
+    refresh-token-ttl-days: 7
