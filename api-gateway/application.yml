@@ -4,7 +4,7 @@ server:
 
 eureka:
   instance:
-    hostname: api-gateway
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:api-gateway}
     prefer-ip-address: false
   client:
     register-with-eureka: true
@@ -15,6 +15,12 @@ eureka:
 spring:
   lifecycle:
     timeout-per-shutdown-phase: 20s
+  data:
+    redis:
+      host: {REDIS_HOST:microservice-redis}
+      port: {REDIS_PORT:6379}
+      password: {REDIS_PASSWORD:redis_password}
+      timeout: 2s
   cloud:
     gateway:
       server:
@@ -41,3 +47,14 @@ management:
 logging:
   level:
     root: INFO
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  security:
+    public-paths:
+      - /api/auth/register
+      - /api/auth/login
+      - /api/auth/refresh
+      - /api/auth/logout
+      - /actuator/health

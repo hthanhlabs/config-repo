@@ -6,7 +6,7 @@ spring:
   application:
     name: auth-service
   datasource:
-    url: jdbc:postgresql://${AUTH_DB_HOST:localhost}:${AUTH_DB_PORT:5432}/${AUTH_DB_NAME:auth_db}
+    url: jdbc:postgresql://${AUTH_DB_HOST:microservice-postgres}:${AUTH_DB_PORT:5432}/${AUTH_DB_NAME:auth_db}
     username: ${AUTH_DB_USERNAME:auth_user}
     password: ${AUTH_DB_PASSWORD}
     hikari:
@@ -24,13 +24,13 @@ spring:
 
 eureka:
   instance:
-    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:auth-service}
     prefer-ip-address: false
   client:
     register-with-eureka: true
     fetch-registry: true
     service-url:
-      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+      defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka/}
 
 management:
   endpoints:
