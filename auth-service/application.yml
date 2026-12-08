@@ -23,9 +23,9 @@ spring:
     timeout-per-shutdown-phase: 20s
   data:
     redis:
-      host: {REDIS_HOST:microservice-redis}
-      port: {REDIS_PORT:6379}
-      password: {REDIS_PASSWORD:redis_password}
+      host: ${REDIS_HOST:microservice-redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:redis_password}
       timeout: 2s
 
 eureka:
