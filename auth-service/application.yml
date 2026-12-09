@@ -39,13 +39,21 @@ eureka:
       defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka/}
 
 management:
+  server:
+    port: 9091
+
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus
+
   endpoint:
     health:
-      probes:
+      show-details: never
+
+  prometheus:
+    metrics:
+      export:
         enabled: true
 
 app:
