@@ -66,3 +66,4 @@ app:
       - /api/auth/refresh
       - /api/auth/logout
       - /actuator/health
+      - /actuator/prometheus
