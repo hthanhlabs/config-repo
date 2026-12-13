@@ -52,6 +52,10 @@ management:
       export:
         enabled: true
 
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
 logging:
   level:
     root: INFO
