@@ -6,7 +6,7 @@ spring:
   application:
     name: auth-service
   datasource:
-    url: jdbc:postgresql://${AUTH_DB_HOST:microservice-postgres}:${AUTH_DB_PORT:5432}/${AUTH_DB_NAME:auth_db}
+    url: jdbc:postgresql://${AUTH_DB_HOST:postgres}:${AUTH_DB_PORT:5432}/${AUTH_DB_NAME:auth_db}
     username: ${AUTH_DB_USERNAME:auth_user}
     password: ${AUTH_DB_PASSWORD}
     hikari:
@@ -23,7 +23,7 @@ spring:
     timeout-per-shutdown-phase: 20s
   data:
     redis:
-      host: ${REDIS_HOST:microservice-redis}
+      host: ${REDIS_HOST:redis}
       port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD:redis_password}
       timeout: 2s
