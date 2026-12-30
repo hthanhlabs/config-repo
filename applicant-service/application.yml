@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+management:
+  server:
+    port: 9093
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${APPLICANT_DB_HOST:postgres}:${APPLICANT_DB_PORT:5432}/${APPLICANT_DB_NAME:applicant_db}
+    username: ${APPLICANT_DB_USERNAME:applicant_user}
+    password: ${APPLICANT_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
