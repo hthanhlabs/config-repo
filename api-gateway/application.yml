@@ -40,6 +40,10 @@ spring:
               uri: lb://PROGRAM-SERVICE
               predicates:
                 - Path=/api/programs/**
+            - id: applicant-service
+              uri: lb://APPLICANT-SERVICE
+              predicates:
+                - Path=/api/applicants/**
 
 management:
   server:
